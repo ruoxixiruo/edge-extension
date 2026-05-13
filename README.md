@@ -113,7 +113,7 @@ edge-extension/
 - **AI 服务**：[DeepSeek API](https://platform.deepseek.com/) (`deepseek-chat`) — 翻译、词性、例句
 - **储存**：`chrome.storage.local` — 本机储存
 
-## 权限说明
+## 权限说明 
 
 | 权限 | 用途 |
 |------|------|
