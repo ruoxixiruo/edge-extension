@@ -1,14 +1,14 @@
 # English Word OCR & Translator
 
-浏览器扩充功能（Edge Extension），透过截图 OCR 辨识英文单字，使用 DeepSeek AI 即时翻译并建立个人单字库。
+Edge 浏览器扩充功能，在网页上拖曳选取英文文字，使用 DeepSeek AI 即时翻译并建立个人单字库。同时支援单字查询（翻译、词性、例句）与句子/段落翻译。
 
 ## 功能
 
-- **OCR 选取单字** — 自订快捷键或右键选单启用，拖曳滑鼠绘制矩形选取英文单字
-- **AI 翻译与例句** — 使用 DeepSeek API 生成中文翻译、词性、英文例句及例句中文翻译
+- **单字查询** — 框选一个英文单字，显示中文翻译、词性、英文例句及例句中文翻译，自动存入单字本
+- **句子翻译** — 框选整个句子或段落（宽度超过 ~400px），直接翻译成繁体中文
 - **卡片式单字库** — 所有单字以卡片布局展示，支援搜寻、排序（钉选优先 / 最新 / A-Z）
 - **浮动钉选视窗** — 被钉选的单字显示在网页右下角的浮动视窗中，可拖曳、缩到最小
-- **本机储存** — 所有资料储存于浏览器本机（`chrome.storage.local`），不上传至任何伺服器（仅调用 DeepSeek API）
+- **本机储存** — 所有资料储存于浏览器本机（`chrome.storage.local`），仅 DeepSeek API 呼叫需联网
 
 ## 安装
 
@@ -20,35 +20,41 @@
 
 ## 自订快速键
 
-扩充功能没有预设快捷键。请自行在浏览器中设定：
+扩充功能没有预设快捷键（避免与浏览器冲突）。请自行设定：
 
 1. 进入 `edge://extensions/shortcuts`
 2. 找到「English Word OCR & Translator」
-3. 在「Activate OCR mode」旁边输入你要的快速键（例如 `Ctrl+Shift+Z`）
+3. 在「Activate OCR mode」输入你要的快速键（例如 `Ctrl+Shift+Z`）
 
 ## 初次设定
 
-1. 安装后点击浏览器工具列上的扩充功能图示
+1. 点击浏览器工具列上的扩充功能图示
 2. 点击「**⚙️ 设定 API Key**」
 3. 在 [DeepSeek Platform](https://platform.deepseek.com/api_keys) 取得 API Key
 4. 输入 API Key 后点击「储存设定」
 
 ## 使用方式
 
-### 选取并翻译单字
+### 查询单字
 
-1. 在任何英文网页上按**你设定的快捷键**，或在网页空白处点击**右键 →  OCR 选取英文单字**
-2. 画面会出现当前网页的截图覆盖层
-3. **拖曳滑鼠**绘制矩形，框住你要查询的英文单字
-4. 放开滑鼠后，OCR 自动辨识文字，AI 即时生成翻译与例句
-5. 翻译结果会在画面右上角显示，并自动存入单字库
+1. 在任何英文网页上按你设定的快捷键，或在网页空白处点击**右键 → OCR 选取英文单字**
+2. 画面出现半透明覆盖层，滑鼠变成十字
+3. **拖曳滑鼠**绘制一个矩形，框住英文单字（矩形宽度 < ~400px）
+4. 放开滑鼠后自动撷取文字，AI 查询翻译、词性、例句
+5. 结果在画面右上角弹出，单字自动存入单字库
+
+### 翻译句子 / 段落
+
+1. 同上启动 OCR 模式
+2. 拖曳一个**较宽的矩形**（宽度 > ~400px）框住整个句子或段落
+3. 放开滑鼠后自动翻译成繁体中文
 
 | 操作 | 说明 |
 |------|------|
-| 自订快捷键 | 启用 OCR 选取模式 |
+| 自订快捷键 | 启用选取模式 |
 | 拖曳滑鼠 | 绘制选取矩形 |
 | `ESC` 键 | 取消选取 |
-| 滑鼠右键 | 取消选取 |
+| 右键（在覆盖层上）| 取消选取 |
 
 ### 管理单字库
 
@@ -61,40 +67,65 @@
 
 ### 浮动钉选视窗
 
-- 被钉选的单字会自动出现在网页**右下角**的浮动视窗
+- 被钉选的单字自动出现在网页**右下角**的浮动视窗
 - 可拖曳标题列移动位置
-- 点击「▁」按钮将视窗缩到最小（点击圆形按钮可展开）
-- 点击「✕」按钮关闭浮动视窗
+- 点击「▁」将视窗缩到最小（点击圆形按钮展开）
+- 点击「✕」关闭浮动视窗
 - 在浮动视窗中点击单字旁的「✕」可取消钉选
+
+## 技术原理
+
+### 文字撷取（取代传统 OCR）
+
+不使用截图或 OCR 引擎。直接在网页 DOM 上操作：
+
+1. **半透明覆盖层**盖在网页上，滑鼠绘制矩形
+2. 放开滑鼠后**隐藏覆盖层**，露出底层网页
+3. 在矩形范围内**水平扫描 15 个点**，用 `caretRangeFromPoint` 撷取每个点所在的英文字
+4. **票选机制**：出现次数最多的字就是使用者选中的字
+5. 从 DOM 容器元素（`<p>`、`<div>` 等）取上下文作为句子翻译的文字来源
+
+### 单字 vs 句子判断
+
+- 矩形宽度 **≤ 400px** → 单字查询（词条翻译 + 词性 + 例句 + 存入单字本）
+- 矩形宽度 **> 400px** → 句子/段落翻译
 
 ## 架构
 
 ```
 edge-extension/
 ├── manifest.json          # Extension 设定（Manifest V3）
-├── background.js          # Service Worker：右键选单、快速键、DeepSeek API
-├── content/               # Content Scripts：覆盖层 + 截图裁切 + 浮动视窗
+├── background.js          # Service Worker：右键选单、快速键、DeepSeek API 呼叫
+├── content/
+│   ├── overlay.js         # 覆盖层 + 矩形绘制 + DOM 文字撷取
+│   ├── floating.js        # 浮动钉选视窗（Shadow DOM）
+│   ├── content.js         # 入口：流程控制、结果弹出、储存
+│   └── content.css        # 样式
 ├── popup/                 # 扩充功能弹出面板
-├── pages/                 # 单字列表页面、设定页面
-├── utils/                 # 储存工具
+├── pages/
+│   ├── wordlist.html/js/css   # 单字列表页面
+│   └── settings.html/js/css   # API Key 设定页面
+├── utils/storage.js       # 储存工具
 └── icons/                 # 图示
 ```
 
-- **OCR + 翻译**：[DeepSeek Vision API](https://platform.deepseek.com/) — 截图直接传给 AI，一次完成辨识 + 翻译 + 词性 + 例句，无需任何本机 OCR 引擎
-- **储存**：`chrome.storage.local` — 本机储存，不依赖外部伺服器
+- **文字撷取**：DOM `caretRangeFromPoint` + 水平扫描投票 — 本机即时，无需 OCR
+- **AI 服务**：[DeepSeek API](https://platform.deepseek.com/) (`deepseek-chat`) — 翻译、词性、例句
+- **储存**：`chrome.storage.local` — 本机储存
 
 ## 权限说明
 
 | 权限 | 用途 |
 |------|------|
-| `activeTab` | 截取目前分页截图以进行 OCR |
+| `activeTab` | 存取目前分页 |
 | `storage` | 储存单字资料与 API Key |
-| `contextMenus` | 注册右键选单选项 |
-| `scripting` | 动态注入 content script 和通知 |
+| `contextMenus` | 注册右键选单「OCR 选取英文单字」|
+| `scripting` | 动态注入 content script |
 | `<all_urls>` | 在所有网页注入 content script |
 
 ## 注意事项
 
-- 需要 DeepSeek API Key 才能使用（OCR 和翻译都由 DeepSeek 处理）
-- DeepSeek API Key 储存于本机 `chrome.storage.local`，不会同步到其他装置
+- 需要 DeepSeek API Key 才能使用
+- API Key 储存于本机 `chrome.storage.local`，不会同步到其他装置
 - 单字资料仅在本地储存，清除浏览器资料时会一并删除
+- 文字撷取依赖网页 DOM 中的文字节点，无法识别图片中的文字
