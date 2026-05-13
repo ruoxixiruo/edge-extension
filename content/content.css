@@ -1,0 +1,16 @@
+/* Minimal - most styles are inline or in Shadow DOM */
+/* This file is required by the manifest but overlay & floating use inline/Shadow DOM styles */
+
+#__ocr_result_popup__ {
+  animation: __ocr_fade_in__ 0.25s ease-out;
+}
+
+@keyframes __ocr_fade_in__ {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes __ocr_fade_out__ {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-10px); }
+}

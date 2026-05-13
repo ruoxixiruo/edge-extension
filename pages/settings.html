@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>设定 | Word OCR</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <h1>⚙️ 设定</h1>
+      <button id="btn-wordlist" class="header-btn">📚 单字列表</button>
+    </header>
+
+    <div class="settings-section">
+      <h2>DeepSeek API Key</h2>
+      <p class="section-desc">
+        需要 API Key 来使用 DeepSeek AI 生成翻译、词性、例句。在
+        <a href="https://platform.deepseek.com/api_keys" target="_blank">DeepSeek Platform</a> 取得你的 API Key。
+      </p>
+
+      <div class="form-group">
+        <label for="api-key">API Key</label>
+        <div class="input-row">
+          <input
+            type="password"
+            id="api-key"
+            placeholder="sk-..."
+            autocomplete="off"
+          >
+          <button id="toggle-vis" class="toggle-btn" title="显示/隐藏">👁</button>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <span id="status-msg" class="status-msg"></span>
+        <button id="btn-save" class="save-btn">储存设定</button>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2>关于</h2>
+      <p class="about-text">
+        English Word OCR & Translator v1.0.0
+      </p>
+      <ul class="about-list">
+        <li><kbd>自订快捷键</kbd> 或在网页上右键 → 选取「OCR 选取英文单字」来启用 OCR</li>
+        <li>拖曳滑鼠绘制矩形来选取英文单字</li>
+        <li>单字会自动翻译并记录在本机储存空间</li>
+        <li>所有资料储存在你的浏览器本机，不会上传至任何伺服器（除了调用 DeepSeek API）</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

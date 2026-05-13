@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>单字列表 | Word OCR</title>
+  <link rel="stylesheet" href="wordlist.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="header-left">
+        <h1>📖 我的单字库</h1>
+        <span id="word-count" class="word-count">0 个单字</span>
+      </div>
+      <div class="header-right">
+        <button id="btn-settings" class="header-btn" title="设定">⚙️</button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="搜寻单字..." autocomplete="off">
+      </div>
+      <div class="sort-options">
+        <button class="sort-btn active" data-sort="pinned">📌 钉选优先</button>
+        <button class="sort-btn" data-sort="newest">🕐 最新</button>
+        <button class="sort-btn" data-sort="alpha">🔤 A-Z</button>
+      </div>
+    </div>
+
+    <div id="card-grid" class="card-grid">
+      <!-- Cards rendered by JS -->
+    </div>
+
+    <div id="empty-state" class="empty-state hidden">
+      <div class="empty-icon">📭</div>
+      <p>还没有任何单字</p>
+      <p class="empty-hint">在任何网页上按 <kbd>自订快捷键</kbd> 开始选取单字</p>
+    </div>
+
+    <div id="confirm-dialog" class="dialog-overlay hidden">
+      <div class="dialog-box">
+        <p>确定要删除这个单字吗？</p>
+        <div class="dialog-buttons">
+          <button id="dialog-cancel" class="dialog-btn secondary">取消</button>
+          <button id="dialog-confirm" class="dialog-btn danger">删除</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="wordlist.js"></script>
+</body>
+</html>

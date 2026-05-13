@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <title>Word OCR</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <h1 class="popup-title">📖 单字学习工具</h1>
+    <p class="popup-desc">OCR 选取英文单字，即时翻译并建立你的单字库</p>
+    <div class="popup-hint">
+      <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>O</kbd>
+    </div>
+    <div class="popup-buttons">
+      <button id="btn-wordlist" class="popup-btn primary">
+        <span class="btn-icon">📚</span>
+        <span>开启单字列表</span>
+      </button>
+      <button id="btn-settings" class="popup-btn secondary">
+        <span class="btn-icon">⚙️</span>
+        <span>设定 API Key</span>
+      </button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
